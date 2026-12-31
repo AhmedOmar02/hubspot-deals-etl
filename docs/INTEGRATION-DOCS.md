@@ -1,36 +1,36 @@
-# 📋 [Service Name] - Integration with [Platform] API
+# 📋 HubSpot Deals ETL Service - Integration with HubSpot API
 
-This document explains the [Platform] REST API endpoints required by the [Service Name] to extract [object type] data from [Platform] instances.
+This document explains the HubSpot REST API endpoints required by the HubSpot Deals ETL Service to extract deal data from HubSpot instances.
 
 ---
 
 ## 📋 Overview
 
-The [Service Name] integrates with [Platform] REST API endpoints to extract [object type] information. Below are the required and optional endpoints:
+The HubSpot Deals ETL Service integrates with HubSpot REST API endpoints to extract deal information. Below are the required and optional endpoints:
 
 ### ✅ **Required Endpoint (Essential)**
 | **API Endpoint**                    | **Purpose**                          | **Version** | **Required Permissions** | **Usage**    |
 |-------------------------------------|--------------------------------------|-------------|--------------------------|--------------|
-| `/[api_path]/[primary_endpoint]`    | Search and list [objects]           | [API_VERSION] | [Permission_Name]      | **Required** |
+| `/crm/v3/objects/deals`    | Search and list deals           | v3 | crm.objects.deals.read      | **Required** |
 
 ### 🔧 **Optional Endpoints (Advanced Features)**
 | **API Endpoint**                    | **Purpose**                          | **Version** | **Required Permissions** | **Usage**    |
 |-------------------------------------|--------------------------------------|-------------|--------------------------|--------------|
-| `/[api_path]/[endpoint_1]`         | Get detailed [object] information   | [API_VERSION] | [Permission_Name]      | Optional     |
-| `/[api_path]/[endpoint_2]`         | Get [object] [related_data]         | [API_VERSION] | [Permission_Name]      | Optional     |
-| `/[api_path]/[endpoint_3]`         | Get [object] [configuration]        | [API_VERSION] | [Permission_Name]      | Optional     |
-| `/[api_path]/[endpoint_4]`         | Get [object] [additional_data]      | [API_VERSION] | [Permission_Name]      | Optional     |
+| `/crm/v3/objects/deals/{dealId}`         | Get a single deal by ID  | v3 | crm.objects.deals.read      | Optional     |
+| `/crm/v3/objects/[endpoint_2]`         | Get deal [related_data]         | v3 | crm.objects.deals.read      | Optional     |
+| `/crm/v3/objects/[endpoint_3]`         | Get deal [configuration]        | v3 | crm.objects.deals.read      | Optional     |
+| `/crm/v3/objects/[endpoint_4]`         | Get deal [additional_data]      | v3 | crm.objects.deals.read      | Optional     |
 
 ### 🎯 **Recommendation**
-**Start with only the required endpoint.** The `/[primary_endpoint]` endpoint provides all essential [object] data needed for basic [object type] analytics and extraction.
+**Start with only the required endpoint.** The `/deals` endpoint provides all essential deal data needed for basic deal analytics and extraction.
 
 ---
 
 ## 🔐 Authentication Requirements
 
-### **[Authentication Method] Authentication**
+### **Service Key / Private App Access Token (Bearer) Authentication**
 ```http
-[AUTH_HEADER]: [AUTH_FORMAT]
+Authorization: Bearer <HUBSPOT_ACCESS_TOKEN>
 Content-Type: application/json
 ```
 
@@ -40,17 +40,17 @@ Content-Type: application/json
 
 ---
 
-## 🌐 [Platform] API Endpoints
+## 🌐 HubSpot API Endpoints
 
-### 🎯 **PRIMARY ENDPOINT (Required for Basic [Object] Extraction)**
+### 🎯 **PRIMARY ENDPOINT (Required for Basic deal Extraction)**
 
-### 1. **Search [Objects]** - `/[api_path]/[primary_endpoint]` ✅ **REQUIRED**
+### 1. **Search deals** - `/crm/v3/objects/deals` ✅ **REQUIRED**
 
-**Purpose**: Get paginated list of all [objects] - **THIS IS ALL YOU NEED FOR BASIC [OBJECT] EXTRACTION**
+**Purpose**: Get paginated list of all deals - **THIS IS ALL YOU NEED FOR BASIC deal EXTRACTION**
 
 **Method**: `GET`
 
-**URL**: `https://{baseUrl}/[api_path]/[primary_endpoint]`
+**URL**: `https://{baseUrl}/crm/v3/objects/deals`
 
 **Query Parameters**:
 ```
@@ -59,12 +59,12 @@ Content-Type: application/json
 
 **Request Example**:
 ```http
-GET https://[your_instance].[platform_domain]/[api_path]/[primary_endpoint]?[param1]=[value]&[param2]=[value]
+GET https://[your_instance].[platform_domain]/crm/v3/objects/deals?[param1]=[value]&[param2]=[value]
 [AUTH_HEADER]: [AUTH_VALUE]
 Content-Type: application/json
 ```
 
-**Response Structure** (Contains ALL essential [object] data):
+**Response Structure** (Contains ALL essential deal data):
 ```json
 {
   "[pagination_start]": 0,
@@ -74,7 +74,7 @@ Content-Type: application/json
   "[data_array]": [
     {
       "[field_id]": "[sample_id]",
-      "[field_url]": "https://[your_instance].[platform_domain]/[api_path]/[primary_endpoint]/[sample_id]",
+      "[field_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/deals/[sample_id]",
       "[field_name]": "[Sample Object Name]",
       "[field_type]": "[object_type]",
       "[nested_object]": {
@@ -87,7 +87,7 @@ Content-Type: application/json
     },
     {
       "[field_id]": "[sample_id_2]",
-      "[field_url]": "https://[your_instance].[platform_domain]/[api_path]/[primary_endpoint]/[sample_id_2]", 
+      "[field_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/deals/[sample_id_2]", 
       "[field_name]": "[Another Sample Object]",
       "[field_type]": "[object_type_2]",
       "[nested_object]": {
@@ -102,7 +102,7 @@ Content-Type: application/json
 }
 ```
 
-**✅ This endpoint provides ALL the default [object] fields:**
+**✅ This endpoint provides ALL the default deal fields:**
 - [Field 1], [Field 2], [Field 3]
 - [Field 4] URL
 - [Nested Object] with [Sub-field 1], [Sub-field 2], [Sub-field 3]
@@ -115,21 +115,21 @@ Content-Type: application/json
 
 ## 🔧 **OPTIONAL ENDPOINTS (Advanced Features Only)**
 
-> **⚠️ Note**: These endpoints are NOT required for basic [object] extraction. Only implement if you need advanced [object] analytics like [feature 1], [feature 2], or [feature 3].
+> **⚠️ Note**: These endpoints are NOT required for basic deal extraction. Only implement if you need advanced deal analytics like [feature 1], [feature 2], or [feature 3].
 
-### 2. **Get [Object] Details** - `/[api_path]/[endpoint_1]/{objectId}` 🔧 **OPTIONAL**
+### 2. **Get deal Details** - `/crm/v3/objects/[endpoint_1]/{objectId}` 🔧 **OPTIONAL**
 
-**Purpose**: Get detailed information for a specific [object]
+**Purpose**: Get detailed information for a specific deal
 
-**When to use**: Only if you need additional [object] metadata not available in search
+**When to use**: Only if you need additional deal metadata not available in search
 
 **Method**: `GET`
 
-**URL**: `https://{baseUrl}/[api_path]/[endpoint_1]/{objectId}`
+**URL**: `https://{baseUrl}/crm/v3/objects/[endpoint_1]/{objectId}`
 
 **Request Example**:
 ```http
-GET https://[your_instance].[platform_domain]/[api_path]/[endpoint_1]/[sample_id]
+GET https://[your_instance].[platform_domain]/crm/v3/objects/[endpoint_1]/[sample_id]
 [AUTH_HEADER]: [AUTH_VALUE]
 Content-Type: application/json
 ```
@@ -138,7 +138,7 @@ Content-Type: application/json
 ```json
 {
   "[field_id]": "[sample_id]",
-  "[field_url]": "https://[your_instance].[platform_domain]/[api_path]/[endpoint_1]/[sample_id]",
+  "[field_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/[endpoint_1]/[sample_id]",
   "[field_name]": "[Sample Object Name]",
   "[field_type]": "[object_type]",
   "[additional_field_1]": {
@@ -171,15 +171,15 @@ Content-Type: application/json
 
 ---
 
-### 3. **Get [Object] [Related Data]** - `/[api_path]/[endpoint_2]/{objectId}/[related_endpoint]` 🔧 **OPTIONAL**
+### 3. **Get deal [Related Data]** - `/crm/v3/objects/[endpoint_2]/{objectId}/[related_endpoint]` 🔧 **OPTIONAL**
 
-**Purpose**: Get [related data] associated with a [object]
+**Purpose**: Get [related data] associated with a deal
 
 **When to use**: Only if you need [related data] analysis and [specific metrics]
 
 **Method**: `GET`
 
-**URL**: `https://{baseUrl}/[api_path]/[endpoint_2]/{objectId}/[related_endpoint]`
+**URL**: `https://{baseUrl}/crm/v3/objects/[endpoint_2]/{objectId}/[related_endpoint]`
 
 **Query Parameters**:
 ```
@@ -188,7 +188,7 @@ Content-Type: application/json
 
 **Request Example**:
 ```http
-GET https://[your_instance].[platform_domain]/[api_path]/[endpoint_2]/[sample_id]/[related_endpoint]?[param2]=[value]
+GET https://[your_instance].[platform_domain]/crm/v3/objects/[endpoint_2]/[sample_id]/[related_endpoint]?[param2]=[value]
 [AUTH_HEADER]: [AUTH_VALUE]
 Content-Type: application/json
 ```
@@ -203,7 +203,7 @@ Content-Type: application/json
   "[data_array]": [
     {
       "[related_id]": 1,
-      "[related_url]": "https://[your_instance].[platform_domain]/[api_path]/[related_endpoint]/1",
+      "[related_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/[related_endpoint]/1",
       "[related_status]": "[status_1]",
       "[related_name]": "[Related Item 1]",
       "[date_start]": "[date_format]",
@@ -215,7 +215,7 @@ Content-Type: application/json
     },
     {
       "[related_id]": 2,
-      "[related_url]": "https://[your_instance].[platform_domain]/[api_path]/[related_endpoint]/2",
+      "[related_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/[related_endpoint]/2",
       "[related_status]": "[status_2]", 
       "[related_name]": "[Related Item 2]",
       "[date_start]": "[date_format]",
@@ -230,19 +230,19 @@ Content-Type: application/json
 
 ---
 
-### 4. **Get [Object] Configuration** - `/[api_path]/[endpoint_3]/{objectId}/[config_endpoint]` 🔧 **OPTIONAL**
+### 4. **Get deal Configuration** - `/crm/v3/objects/[endpoint_3]/{objectId}/[config_endpoint]` 🔧 **OPTIONAL**
 
-**Purpose**: Get [object] configuration details ([config_type_1], [config_type_2], [config_type_3])
+**Purpose**: Get deal configuration details ([config_type_1], [config_type_2], [config_type_3])
 
-**When to use**: Only if you need [workflow type] and [object] setup analysis
+**When to use**: Only if you need [workflow type] and deal setup analysis
 
 **Method**: `GET`
 
-**URL**: `https://{baseUrl}/[api_path]/[endpoint_3]/{objectId}/[config_endpoint]`
+**URL**: `https://{baseUrl}/crm/v3/objects/[endpoint_3]/{objectId}/[config_endpoint]`
 
 **Request Example**:
 ```http
-GET https://[your_instance].[platform_domain]/[api_path]/[endpoint_3]/[sample_id]/[config_endpoint]
+GET https://[your_instance].[platform_domain]/crm/v3/objects/[endpoint_3]/[sample_id]/[config_endpoint]
 [AUTH_HEADER]: [AUTH_VALUE]
 Content-Type: application/json
 ```
@@ -253,14 +253,14 @@ Content-Type: application/json
   "[field_id]": "[sample_id]",
   "[field_name]": "[Sample Object Name]",
   "[field_type]": "[object_type]",
-  "[field_url]": "https://[your_instance].[platform_domain]/[api_path]/[endpoint_3]/[sample_id]/[config_endpoint]",
+  "[field_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/[endpoint_3]/[sample_id]/[config_endpoint]",
   "[location_field]": {
     "[location_type]": "[location_value]",
     "[location_identifier]": "[identifier]"
   },
   "[filter_field]": {
     "[filter_id]": "[filter_value]",
-    "[filter_url]": "https://[your_instance].[platform_domain]/[api_path]/[filter_endpoint]/[filter_value]"
+    "[filter_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/[filter_endpoint]/[filter_value]"
   },
   "[config_object]": {
     "[config_array]": [
@@ -269,7 +269,7 @@ Content-Type: application/json
         "[config_values]": [
           {
             "[config_id]": "[id_1]",
-            "[config_url]": "https://[your_instance].[platform_domain]/[api_path]/[status_endpoint]/[id_1]"
+            "[config_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/[status_endpoint]/[id_1]"
           }
         ]
       },
@@ -278,7 +278,7 @@ Content-Type: application/json
         "[config_values]": [
           {
             "[config_id]": "[id_2]",
-            "[config_url]": "https://[your_instance].[platform_domain]/[api_path]/[status_endpoint]/[id_2]"
+            "[config_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/[status_endpoint]/[id_2]"
           }
         ]
       },
@@ -287,7 +287,7 @@ Content-Type: application/json
         "[config_values]": [
           {
             "[config_id]": "[id_3]",
-            "[config_url]": "https://[your_instance].[platform_domain]/[api_path]/[status_endpoint]/[id_3]"
+            "[config_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/[status_endpoint]/[id_3]"
           }
         ]
       }
@@ -306,15 +306,15 @@ Content-Type: application/json
 
 ---
 
-### 5. **Get [Object] [Additional Data]** - `/[api_path]/[endpoint_4]/{objectId}/[additional_endpoint]` 🔧 **OPTIONAL**
+### 5. **Get deal [Additional Data]** - `/crm/v3/objects/[endpoint_4]/{objectId}/[additional_endpoint]` 🔧 **OPTIONAL**
 
-**Purpose**: Get [additional data] for a [object]
+**Purpose**: Get [additional data] for a deal
 
 **When to use**: Only if you need [additional data] analysis and [specific functionality]
 
 **Method**: `GET`
 
-**URL**: `https://{baseUrl}/[api_path]/[endpoint_4]/{objectId}/[additional_endpoint]`
+**URL**: `https://{baseUrl}/crm/v3/objects/[endpoint_4]/{objectId}/[additional_endpoint]`
 
 **Query Parameters**:
 ```
@@ -323,7 +323,7 @@ Content-Type: application/json
 
 **Request Example**:
 ```http
-GET https://[your_instance].[platform_domain]/[api_path]/[endpoint_4]/[sample_id]/[additional_endpoint]?[param2]=[value]
+GET https://[your_instance].[platform_domain]/crm/v3/objects/[endpoint_4]/[sample_id]/[additional_endpoint]?[param2]=[value]
 [AUTH_HEADER]: [AUTH_VALUE]
 Content-Type: application/json
 ```
@@ -338,7 +338,7 @@ Content-Type: application/json
     {
       "[item_id]": "[item_id_value]",
       "[item_key]": "[ITEM-123]",
-      "[item_url]": "https://[your_instance].[platform_domain]/[api_path]/[item_endpoint]/[item_id_value]",
+      "[item_url]": "https://[your_instance].[platform_domain]/crm/v3/objects/[item_endpoint]/[item_id_value]",
       "[item_fields]": {
         "[summary_field]": "[Item summary text]",
         "[status_field]": {
@@ -370,17 +370,17 @@ Content-Type: application/json
 
 ### 🎯 **SIMPLE FLOW (Recommended - Using Only Required Endpoint)**
 
-### **Single Endpoint Approach - `/[primary_endpoint]` Only**
+### **Single Endpoint Approach - `/deals` Only**
 ```python
 def extract_all_objects_simple():
-    """Extract all [objects] using only the /[primary_endpoint] endpoint"""
+    """Extract all deals using only the /deals endpoint"""
     start_at = 0
     batch_size = 50
     all_objects = []
     
     while True:
         response = requests.get(
-            f"{base_url}/[api_path]/[primary_endpoint]",
+            f"{base_url}/crm/v3/objects/deals",
             params={
                 "[pagination_param]": start_at,
                 "[size_param]": batch_size
@@ -404,7 +404,7 @@ def extract_all_objects_simple():
     
     return all_objects
 
-# This gives you ALL essential [object] data:
+# This gives you ALL essential deal data:
 # - [field_id], [field_name], [field_type]
 # - [nested_object] with [nested_field_1], [nested_field_2], [nested_field_3]
 # - [field_url] for reference
@@ -416,12 +416,12 @@ def extract_all_objects_simple():
 
 > **⚠️ Only use this if you need [related_data], [configuration], or [additional_data] data**
 
-### **Step 1: Batch [Object] Retrieval**
+### **Step 1: Batch deal Retrieval**
 ```python
-# Get [objects] in batches of 50
+# Get deals in batches of 50
 for start_at in range(0, total_objects, 50):
     response = requests.get(
-        f"{base_url}/[api_path]/[primary_endpoint]",
+        f"{base_url}/crm/v3/objects/deals",
         params={
             "[pagination_param]": start_at,
             "[size_param]": 50
@@ -432,36 +432,36 @@ for start_at in range(0, total_objects, 50):
     objects = objects_data.get("[data_array]", [])
 ```
 
-### **Step 2: Enhanced [Object] Details (Optional)**
+### **Step 2: Enhanced deal Details (Optional)**
 ```python
-# Get detailed information for each [object]
+# Get detailed information for each deal
 for obj in objects:
     response = requests.get(
-        f"{base_url}/[api_path]/[endpoint_1]/{obj['[field_id]']}",
+        f"{base_url}/crm/v3/objects/[endpoint_1]/{obj['[field_id]']}",
         headers=auth_headers
     )
     detailed_object = response.json()
 ```
 
-### **Step 3: [Object] [Related Data] (Optional)**
+### **Step 3: deal [Related Data] (Optional)**
 ```python
-# Get [related data] for each [specific type] [object]
+# Get [related data] for each [specific type] deal
 for obj in objects:
     if obj['[field_type]'] == '[specific_type]':
         response = requests.get(
-            f"{base_url}/[api_path]/[endpoint_2]/{obj['[field_id]']}/[related_endpoint]",
+            f"{base_url}/crm/v3/objects/[endpoint_2]/{obj['[field_id]']}/[related_endpoint]",
             params={"[param2]": 50},
             headers=auth_headers
         )
         object_related_data = response.json()
 ```
 
-### **Step 4: [Object] Configuration (Optional)**
+### **Step 4: deal Configuration (Optional)**
 ```python
-# Get configuration for each [object]
+# Get configuration for each deal
 for obj in objects:
     response = requests.get(
-        f"{base_url}/[api_path]/[endpoint_3]/{obj['[field_id]']}/[config_endpoint]",
+        f"{base_url}/crm/v3/objects/[endpoint_3]/{obj['[field_id]']}/[config_endpoint]",
         headers=auth_headers
     )
     object_config = response.json()
@@ -477,8 +477,8 @@ for obj in objects:
 - **Best Practice**: Implement exponential backoff on [rate limit response code] responses
 
 ### **Batch Processing**
-- **Recommended Batch Size**: [X] [objects] per request
-- **Concurrent Requests**: Max [N] parallel requests ([objects] are complex objects)
+- **Recommended Batch Size**: [X] deals per request
+- **Concurrent Requests**: Max [N] parallel requests (deals are complex objects)
 - **Request Interval**: [X]ms between requests to stay under rate limits
 
 ### **Error Handling**
@@ -493,7 +493,7 @@ HTTP/401 Unauthorized
 # Insufficient permissions
 HTTP/403 Forbidden
 
-# [Object] not found
+# deal not found
 HTTP/404 Not Found
 ```
 
@@ -506,14 +506,14 @@ HTTP/404 Not Found
 #### ✅ **Required (Minimum Permissions)**
 ```
 Required Scopes:
-- [scope_1] (for basic [object] information)
+- [scope_1] (for basic deal information)
 ```
 
 #### 🔧 **Optional (Advanced Features)**
 ```
 Additional Scopes (only if using optional endpoints):
 - [scope_2] (for [related data] information)
-- [scope_3] (for [object] configuration)
+- [scope_3] (for deal configuration)
 ```
 
 ### **User Permissions**
@@ -525,7 +525,7 @@ The API token user must have:
 
 #### 🔧 **Optional (Advanced Features)**
 Additional permissions (only if using optional endpoints):
-- **[Permission_3]** permission (for [object] configuration details)
+- **[Permission_3]** permission (for deal configuration details)
 - **[Permission_4]** (for [additional data] access)
 
 ---
@@ -537,7 +537,7 @@ Additional permissions (only if using optional endpoints):
 [AUTH_HEADER]: [AUTH_VALUE]
 Content-Type: application/json
 User-Agent: [ServiceName]/1.0
-X-Request-ID: [object]-scan-001-batch-1
+X-Request-ID: deal-scan-001-batch-1
 ```
 
 ### **Response Validation**
@@ -548,9 +548,9 @@ def validate_object_response(object_data):
         if field not in object_data:
             raise ValueError(f"Missing required field: {field}")
     
-    # Validate [object] type
+    # Validate deal type
     if object_data["[field_type]"] not in ["[type_1]", "[type_2]"]:
-        raise ValueError(f"Invalid [object] type: {object_data['[field_type]']}")
+        raise ValueError(f"Invalid deal type: {object_data['[field_type]']}")
 ```
 
 ### **API Usage Metrics**
@@ -566,23 +566,23 @@ def validate_object_response(object_data):
 ### **Test Authentication**
 ```bash
 curl -X GET \
-  "https://[your_instance].[platform_domain]/[api_path]/[auth_test_endpoint]" \
+  "https://[your_instance].[platform_domain]/crm/v3/objects/[auth_test_endpoint]" \
   -H "[AUTH_HEADER]: [AUTH_VALUE]" \
   -H "Content-Type: application/json"
 ```
 
-### **Test [Object] Search**
+### **Test deal Search**
 ```bash
 curl -X GET \
-  "https://[your_instance].[platform_domain]/[api_path]/[primary_endpoint]?[size_param]=5" \
+  "https://[your_instance].[platform_domain]/crm/v3/objects/deals?[size_param]=5" \
   -H "[AUTH_HEADER]: [AUTH_VALUE]" \
   -H "Content-Type: application/json"
 ```
 
-### **Test [Object] Details**
+### **Test deal Details**
 ```bash
 curl -X GET \
-  "https://[your_instance].[platform_domain]/[api_path]/[endpoint_1]/{objectId}" \
+  "https://[your_instance].[platform_domain]/crm/v3/objects/[endpoint_1]/{objectId}" \
   -H "[AUTH_HEADER]: [AUTH_VALUE]" \
   -H "Content-Type: application/json"
 ```
@@ -616,37 +616,37 @@ def retry_with_backoff(func, max_retries=3):
     raise Exception("Max retries exceeded")
 ```
 
-### **Issue**: Empty [Object] List
-**Solution**: Check if user has access to [parent objects] with [object type] [objects]
+### **Issue**: Empty deal List
+**Solution**: Check if user has access to [parent objects] with deal deals
 
 ### **Issue**: Need [Related Data]/Configuration But Want to Keep It Simple**
-**Solution**: Start with `/[primary_endpoint]` only. Add optional endpoints later if needed for advanced [object type] analytics
+**Solution**: Start with `/deals` only. Add optional endpoints later if needed for advanced deal analytics
 
 ---
 
 ## 💡 **Implementation Recommendations**
 
 ### 🎯 **Phase 1: Start Simple (Recommended)**
-1. Implement only `/[api_path]/[primary_endpoint]`
-2. Extract basic [object] data ([field_id], [field_name], [field_type], [nested_object] info)
-3. This covers 90% of [object type] analytics needs
+1. Implement only `/crm/v3/objects/deals`
+2. Extract basic deal data ([field_id], [field_name], [field_type], [nested_object] info)
+3. This covers 90% of deal analytics needs
 
 ### 🔧 **Phase 2: Add Advanced Features (If Needed)**
-1. Add `/[api_path]/[endpoint_1]/{objectId}` for detailed [object] info
-2. Add `/[api_path]/[endpoint_2]/{objectId}/[related_endpoint]` for [related data] analysis  
-3. Add `/[api_path]/[endpoint_3]/{objectId}/[config_endpoint]` for [workflow type] analysis
-4. Add `/[api_path]/[endpoint_4]/{objectId}/[additional_endpoint]` for [additional functionality]
+1. Add `/crm/v3/objects/[endpoint_1]/{objectId}` for detailed deal info
+2. Add `/crm/v3/objects/[endpoint_2]/{objectId}/[related_endpoint]` for [related data] analysis  
+3. Add `/crm/v3/objects/[endpoint_3]/{objectId}/[config_endpoint]` for [workflow type] analysis
+4. Add `/crm/v3/objects/[endpoint_4]/{objectId}/[additional_endpoint]` for [additional functionality]
 
 ### ⚡ **Performance Tip**
-- **Simple approach**: 1 API call per [batch_size] [objects]
-- **Advanced approach**: 1 + N API calls (N = number of [objects] for details)
+- **Simple approach**: 1 API call per [batch_size] deals
+- **Advanced approach**: 1 + N API calls (N = number of deals for details)
 - Start simple to minimize API usage and complexity!
 
 ---
 
 ## 📞 Support Resources
 
-- **[Platform] API Documentation**: [API_DOCS_URL]
+- **HubSpot API Documentation**: [API_DOCS_URL]
 - **Rate Limiting Guide**: [RATE_LIMIT_DOCS_URL]
 - **Authentication Guide**: [AUTH_DOCS_URL]
-- **[Object Type] Permissions Reference**: [PERMISSIONS_DOCS_URL]
+- **deal Permissions Reference**: [PERMISSIONS_DOCS_URL]
