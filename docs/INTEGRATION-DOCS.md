@@ -17,9 +17,9 @@ The HubSpot Deals ETL Service integrates with HubSpot REST API endpoints to extr
 | **API Endpoint**                    | **Purpose**                          | **Version** | **Required Permissions** | **Usage**    |
 |-------------------------------------|--------------------------------------|-------------|--------------------------|--------------|
 | `/crm/v3/objects/deals/{dealId}`         | Get a single deal by ID  | v3 | crm.objects.deals.read      | Optional     |
-| `/crm/v3/objects/[endpoint_2]`         | Get deal [related_data]         | v3 | crm.objects.deals.read      | Optional     |
-| `/crm/v3/objects/[endpoint_3]`         | Get deal [configuration]        | v3 | crm.objects.deals.read      | Optional     |
-| `/crm/v3/objects/[endpoint_4]`         | Get deal [additional_data]      | v3 | crm.objects.deals.read      | Optional     |
+| `POST /crm/v3/objects/deals/search`         |Search deals with filters         | v3 | crm.objects.deals.read      | Optional     |
+| `/crm/v3/properties/deals`         | List all available deal properties        | v3 | crm.objects.deals.read      | Optional     |
+| `/crm/v3/pipelines/deals`         | Get deal pipelines and stage IDs      | v3 | crm.objects.deals.read      | Optional     |
 
 ### 🎯 **Recommendation**
 **Start with only the required endpoint.** The `/deals` endpoint provides all essential deal data needed for basic deal analytics and extraction.
@@ -50,11 +50,11 @@ Content-Type: application/json
 
 **Method**: `GET`
 
-**URL**: `https://{baseUrl}/crm/v3/objects/deals`
+**URL**: `https://api.hubapi.com/crm/v3/objects/deals`
 
 **Query Parameters**:
 ```
-?[param1]=[value]&[param2]=[value]&[param3]=[value]
+?limit=100&after=<cursor>&properties=dealname,amount,dealstage,closedate,pipeline&archived=false
 ```
 
 **Request Example**:
